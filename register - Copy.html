@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Register Hospital</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="login-container">
+    <h2>Register Hospital</h2>
+    <form onsubmit="return registerHospital(event)">
+      <label for="hospital_name">Hospital Name:</label>
+      <input type="text" id="hospital_name" required />
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" required />
+
+      <button type="submit">Register</button>
+    </form>
+    <div id="register-result"></div>
+  </div>
+
+  <script>
+    function registerHospital(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('hospital_name').value;
+      const password = document.getElementById('password').value;
+
+      fetch('register.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ hospital_name: name, password: password })
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('register-result').innerText = data.message;
+      });
+    }
+  </script>
+</body>
+</html>
